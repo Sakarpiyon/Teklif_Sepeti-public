@@ -1,0 +1,189 @@
+﻿.excel-modal__overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.35);
+  display: grid;
+  place-items: center;
+  z-index: 2147483647;
+}
+
+.excel-modal {
+  position: relative;
+  width: min(640px, 94vw);
+  background: #ffffff;
+  border-radius: 16px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 30px 50px rgba(15, 23, 42, 0.25);
+  display: grid;
+  gap: 12px;
+  padding: 16px;
+  max-height: 92vh;
+  overflow: hidden;
+}
+
+.excel-modal__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 600;
+}
+
+.excel-modal__close {
+  border: none;
+  background: transparent;
+  color: #64748b;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.excel-modal__body {
+  display: grid;
+  gap: 10px;
+  max-height: 65vh;
+  overflow: auto;
+  padding-right: 4px;
+}
+
+.excel-modal__field {
+  display: grid;
+  gap: 4px;
+  font-size: 12px;
+}
+
+.excel-modal__field input,
+.excel-modal__field textarea,
+.excel-modal__field select {
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-size: 12px;
+  font-family: inherit;
+  background: #ffffff;
+  width: 100%;
+}
+
+.excel-modal__field textarea {
+  resize: vertical;
+}
+
+.excel-modal__row {
+  display: grid;
+  gap: 10px;
+}
+
+.excel-modal__row--two {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.excel-modal__row--three {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+@media (max-width: 560px) {
+  .excel-modal__row--two,
+  .excel-modal__row--three {
+    grid-template-columns: 1fr;
+  }
+}
+
+.excel-modal__checkbox {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  font-size: 12px;
+  color: #475569;
+}
+
+.excel-modal__error {
+  font-size: 12px;
+  color: #b91c1c;
+}
+
+.excel-modal__footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.excel-modal__primary {
+  border: none;
+  background: #16a34a;
+  color: #ffffff;
+  padding: 8px 14px;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.excel-modal__primary:disabled {
+  background: #cbd5f5;
+  color: #64748b;
+  cursor: not-allowed;
+}
+
+.excel-modal__secondary {
+  border: 1px solid #1d4ed8;
+  background: #ffffff;
+  color: #1d4ed8;
+  padding: 8px 14px;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.excel-modal__secondary:disabled {
+  border-color: #cbd5f5;
+  color: #94a3b8;
+  cursor: not-allowed;
+}
+
+
+.excel-modal__confirm {
+  position: absolute;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.45);
+  display: grid;
+  place-items: center;
+  z-index: 2;
+}
+
+.excel-modal__confirm-card {
+  width: min(420px, 92%);
+  background: #ffffff;
+  border-radius: 14px;
+  padding: 16px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 20px 40px rgba(15, 23, 42, 0.2);
+  display: grid;
+  gap: 10px;
+  font-size: 12px;
+}
+
+.excel-modal__confirm-title {
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.excel-modal__confirm-actions {
+  display: grid;
+  gap: 8px;
+}
+
+.excel-modal__confirm-actions button {
+  border: none;
+  background: #1d4ed8;
+  color: #ffffff;
+  padding: 8px 10px;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.excel-modal__confirm-actions button.secondary {
+  background: #e2e8f0;
+  color: #0f172a;
+}

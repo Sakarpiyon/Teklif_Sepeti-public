@@ -1,0 +1,110 @@
+Harika! ChatGPT'nin bu kadar detaylı ve olumlu geri dönüşü, üzerinde çalıştığımız projenin ne kadar sağlam bir zemine oturduğunu kanıtlıyor. Özellikle "Bu metin artık fikir değil, gerçekten bir Spec / İş Emri Dokümanı" tespiti, amacımıza ulaştığımızı gösteriyor.
+
+ChatGPT'nin önerileri de son derece yerinde ve "kreması" olmuş. Teknik detaylardaki (XPath, makro güvenliği gibi) küçük dokunuşlar, geliştirme aşamasında yaşanacak kafa karışıklıklarını önleyecektir.
+
+Bu geri bildirimlerin tamamını dikkate alarak, projeyi nihai, yazılımcıya teslim edilecek "Teknik Şartname Dokümanı" haline getirdim.
+
+Aşağıdaki metni kopyalayıp, bir Word/PDF dosyasına yapıştırarak doğrudan geliştirici ekiple veya freelancer ile paylaşabilirsiniz.
+
+PROJE TEKNİK ŞARTNAMESİ: Tarayıcı Tabanlı B2B Teklif Hazırlama Aracı
+
+Tarih: 22.01.2026
+Versiyon: 1.0 (Final)
+
+1. Proje Özeti ve Amacı
+
+Bu proje, B2B e-ticaret sitelerini (örneğin Ticimax altyapısı kullanan bayilik siteleri) kullanan bayilerin, bu sitelerdeki ürün verilerini (ad, görsel, alış fiyatı) kullanarak kendi müşterilerine yönelik profesyonel PDF teklifler hazırlamalarını sağlayan bir tarayıcı eklentisi (Browser Extension) geliştirilmesini amaçlar.
+
+Temel Prensip: Eklenti, kaynak siteden tamamen bağımsız çalışır. Site ile hiçbir veri alışverişi (API vb.) yapmaz, sadece ekranda görünen veriyi okur (scraping). Teklifin "tek gerçek kaynağı" (source of truth), kullanıcının yerel bilgisayarında oluşturulan Excel dosyasıdır.
+
+2. Hedef Platform ve Mimari
+
+Eklenti Türü: Chromium tabanlı tarayıcılar (Google Chrome, Microsoft Edge) ve Mozilla Firefox ile uyumlu "WebExtension" mimarisi.
+
+Veri İşleme: Tüm geçici veriler (Sanal Sepet, Eğitim Ayarları) tarayıcının yerel hafızasında (Browser Local Storage / IndexedDB) tutulacaktır. Sunucu tarafı (backend) ihtiyacı yoktur.
+
+Nihai Çıktı: Kullanıcının yerel bilgisayarına indirilen, önceden formatlanmış bir Microsoft Excel dosyası (.xlsx veya makro ihtiyacına göre .xlsm).
+
+3. Temel Özellikler ve İş Akışı
+3.1. Eğitim Modu (Kurulum ve Adaptasyon)
+
+Eklenti, farklı B2B sitelerinin HTML yapılarını öğrenebilmelidir.
+
+Domain Bazlı Kayıt: Eklenti, eğitim verilerini çalışılan sitenin alan adına (örn: abcpazar.com) göre saklamalıdır.
+
+Bağlam (Context) Seçimi: Eğitim başlatıldığında kullanıcıya sayfa tipi sorulmalıdır:
+
+Ürün Detay Sayfası
+
+Ürün Liste Kartı (Kategori/Arama Sonuçları)
+
+Görsel Seçici (Visual Selector): Kullanıcı fare ile sayfadaki ilgili alanları işaretlemeli, eklenti bu alanların CSS Seçicilerini (CSS Selectors) hesaplamalıdır.
+
+Teknik Not: Karmaşık yapılar için CSS Selector yetersiz kalırsa, yedek olarak XPath kullanılmalıdır.
+
+Öğrenilecek Alanlar: Ürün Adı, Ürün Görseli (src), Birim Fiyat (ham metin), Para Birimi Simgesi (opsiyonel).
+
+Buton Konumu: "Teklife Ekle" butonunun sayfada hangi öğeden sonra/önce gösterileceği kullanıcı tarafından belirlenmelidir.
+
+3.2. Teklif Modu (Aktif Kullanım)
+
+Otomatik Algılama: Kullanıcı bir siteye girdiğinde, eklenti domain'i tanımalıdır. Eğitim verisi mevcutsa "Teklif Modu" butonu aktifleşmelidir.
+
+"Okuma Modu" Rozeti: Teklif modu aktifken, ekranın belirgin bir köşesinde (sabitlenmiş olarak) kullanıcının o an sipariş vermediğini hatırlatan bir uyarı rozeti görünmelidir (Örn: "TEKLİF MODU AKTİF - Sipariş Verilmiyor").
+
+Akıllı Buton Yerleşimi: Sayfa tipine (Detay/Liste) göre, eğitim sırasında belirlenen konumlarda "Teklife Ekle (+)" butonları enjekte edilmelidir.
+
+3.3. Sanal Teklif Sepeti ve Arayüz (Widget)
+
+Kayan Widget (Floating Widget): Ekranın sağ alt köşesinde, sepetteki ürün sayısını gösteren, küçültülebilir bir widget bulunmalıdır (Örn: "Teklif Sepeti (3 Ürün)").
+
+Sepet Yönetimi: Widget'a tıklandığında açılan panelde:
+
+Eklenen ürünlerin listesi (küçük görsel, ad, birim alış fiyatı).
+
+Miktar değiştirme alanı (Varsayılan: 1).
+
+Sıralama değiştirme (sürükle-bırak) ve ürünü listeden silme ikonları.
+
+Aksiyon Butonu: Panelin altında "Excel Oluştur / İndir" butonu yer almalıdır.
+
+4. Veri Çıktısı ve Raporlama
+4.1. Excel İndirme Süreci
+
+"Excel Oluştur" butonuna basıldığında:
+
+Üst Bilgi Girişi: Bir popup açılarak kullanıcıdan teklif üst bilgileri istenmelidir:
+
+Müşteri Adı/Unvanı (Zorunlu)
+
+Teklif Hazırlayan Adı (Hatırlanabilir alan)
+
+Teklif Numarası (Otomatik öneri: TKLF-YYYYAAGG-SSAADD formatında zaman damgası, düzenlenebilir).
+
+Excel Oluşturma (Şablon Stratejisi):
+
+Eklenti, içinde gömülü (veya seçeneklerden yüklenen) bir Excel şablon dosyasını kullanacaktır.
+
+Veri Yazma Kuralı: Eklenti, tüm verileri (üst bilgiler ve ürün listesi) Excel dosyasının "Teklif Verisi" (Data Sheet) adındaki, kullanıcıya sunumda gizlenecek olan sekmesine, önceden belirlenmiş sabit hücre adreslerine yazacaktır.
+
+Güvenlik Notu: Kurumsal politikalara bağlı olarak çıktı .xlsx (standart) veya .xlsm (makro içeren şablonlar için) formatında olabilir.
+
+Fiyat Gizliliği: Siteden çekilen "Alış Fiyatı" sadece ham veri sekmesine yazılmalı, müşteri sunum sayfasında görünmemelidir.
+
+4.2. Hafif Loglama (Geçmiş Arşivi)
+
+Excel dosyası indirildiği anda eklenti yerel hafızasına bir log kaydı atmalıdır. Bu kayıtlar eklenti arayüzünde filtrelenebilir bir liste olarak sunulmalıdır.
+
+Log İçeriği: Tarih/Saat, Teklif No, Müşteri Adı, Hazırlayan Kullanıcı, Oluşturulan Dosya Adı.
+
+Not: Dosyanın bilgisayardaki tam yolu (path) teknik kısıtlamalar nedeniyle saklanamaz, sadece dosya adı tutulacaktır.
+
+5. Excel Şablon Yapısı (Kullanıcı Sorumluluğunda) 
+
+Geliştirilecek eklenti sadece veriyi sağlar. Nihai Excel şablonu kullanıcı tarafından hazırlanır. Eklenti kurulduğunda kullanıcı ayarlar sekmesinde kullanıcı bilgilerini girebildiği gibi şablon şablon/kaynak Excel dosyasını da seçebilir. Şablon Excel dosyasının içine Teklif Verisi sekmesi eklenti uygulaması tarafından eklenerek yeni teklif Excel dosyası oluşturulur (şablon Excel dosyası bozulmadan korunmuş olur). Excel'e aktarırken dosya adı otomatik olarak Teklif-Tarih-ZamanDamgası.xlsx (ya da .xlsm macro içerir uygun dosya formatında saklanır, kayıt edilecek dosya klasörü kullanıcıdan istenir). Bu dosya adı loglarda da bu şekilde saklanır. Dosya adındaki Tarih YYYY.AA.GG formatında ve Zaman Damgası da SS.DD şeklinde yazılır.
+
+Önerilen yapı:
+
+Sekme 1: "TEKLİF SUNUMU" (Ana Ekran): Kurumsal tasarıma sahip, logolu, müşteriye PDF olarak gönderilecek sayfa. Tüm veriler formüllerle (Düşeyara/Vlookup vb.) "Teklif Verisi" sekmesinden çekilir. Satış fiyatları bu sayfada kullanıcı tarafından manuel girilir veya formülle hesaplanır.
+
+Sekme 2: "TEKLİF VERİSİ" (Ham Veri): Eklentinin veri bastığı, genellikle gizli tutulan sekme.

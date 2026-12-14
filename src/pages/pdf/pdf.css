@@ -1,0 +1,223 @@
+﻿:root {
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  color: #1f2937;
+  background: #ffffff;
+}
+
+.pdf-page {
+  width: 210mm;
+  margin: 0 auto;
+  padding: 15mm;
+}
+
+.pdf-toolbar {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.pdf-toolbar button {
+  border: none;
+  background: #1d4ed8;
+  color: #ffffff;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.pdf-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  border-bottom: 2px solid #e2e8f0;
+  padding-bottom: 12px;
+  margin-bottom: 16px;
+}
+
+.pdf-title {
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.pdf-meta {
+  font-size: 11px;
+  display: grid;
+  gap: 4px;
+}
+
+.pdf-header__right img {
+  max-width: 160px;
+  max-height: 60px;
+  object-fit: contain;
+}
+
+.pdf-logo-placeholder {
+  width: 160px;
+  height: 60px;
+  border: 1px dashed #cbd5f5;
+  display: grid;
+  place-items: center;
+  font-size: 10px;
+  color: #94a3b8;
+}
+
+.pdf-info {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.pdf-block {
+  border: 1px solid #e2e8f0;
+  padding: 10px;
+  border-radius: 8px;
+  font-size: 11px;
+}
+
+.pdf-block__title {
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.pdf-block__content {
+  display: grid;
+  gap: 4px;
+  white-space: pre-line;
+}
+
+.pdf-table table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 10.5px;
+}
+
+.pdf-table th,
+.pdf-table td {
+  border: 1px solid #e2e8f0;
+  padding: 6px;
+  text-align: left;
+}
+
+.pdf-table th {
+  background: #f8fafc;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.pdf-table tr {
+  page-break-inside: avoid;
+}
+
+.pdf-empty {
+  margin-top: 8px;
+  font-size: 11px;
+  color: #64748b;
+}
+
+.pdf-terms {
+  margin-top: 16px;
+  border: 1px solid #e2e8f0;
+  padding: 10px;
+  border-radius: 8px;
+  font-size: 11px;
+}
+
+.pre-line {
+  white-space: pre-line;
+}
+
+.pdf-loading,
+.pdf-error {
+  padding: 24px;
+  font-size: 14px;
+}
+
+@page {
+  size: A4;
+  margin: 15mm;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+
+  body {
+    background: #ffffff;
+  }
+
+  .pdf-page {
+    margin: 0;
+    padding: 0;
+    width: auto;
+  }
+}
+
+
+.pdf-company {
+  margin-top: 8px;
+  font-size: 10px;
+  color: #475569;
+  white-space: pre-line;
+  text-align: right;
+}
+
+.pdf-summary {
+  margin-top: 0;
+  display: grid;
+  gap: 6px;
+  justify-content: end;
+  font-size: 11px;
+}
+
+.pdf-summary__row {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  min-width: 220px;
+}
+
+.pdf-summary__row--total {
+  font-weight: 700;
+  border-top: 1px solid #e2e8f0;
+  padding-top: 6px;
+}
+
+.pdf-terms__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+
+.align-right {
+  text-align: right;
+}
+
+.pdf-footer {
+  margin-top: 16px;
+  display: grid;
+  grid-template-columns: 1.25fr 0.75fr;
+  gap: 12px;
+  align-items: start;
+}
+
+
+.pdf-table th.align-right,
+.pdf-table td.align-right {
+  text-align: right;
+}

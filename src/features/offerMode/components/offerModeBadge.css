@@ -1,0 +1,13 @@
+.offer-mode-badge {
+  position: fixed;
+  right: 16px;
+  top: 16px;
+  z-index: 2147483646;
+  background: #dc2626;
+  color: #ffffff;
+  border: 1px solid #b91c1c;
+  border-radius: 10px;
+  padding: 8px 10px;
+  font-size: 11px;
+  letter-spacing: 0.2px;
+}
